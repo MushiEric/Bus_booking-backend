@@ -1,0 +1,257 @@
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Users' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Users` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Buses' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Buses` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Regions' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Regions` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Routes' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Routes` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Trips' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Trips` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Bookings' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Bookings` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Passengers' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Passengers` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Seats' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Seats` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'BookingPassengers' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `BookingPassengers` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'bus_amenities' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `bus_amenities` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'bus_amenity_mappings' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `bus_amenity_mappings` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Payments' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Payments` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Notifications' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Notifications` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'PaymentRefunds' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `PaymentRefunds` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Stations' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Stations` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'RouteStations' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `RouteStations` FROM `bus_booking`
+Executing (default): SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_NAME = 'Tickets' AND TABLE_SCHEMA = 'bus_booking'
+Executing (default): SHOW INDEX FROM `Tickets` FROM `bus_booking`
+🚌 Bus Booking API Server running on port 8000
+📊 Environment: development
+🔗 API Base URL: http://localhost:8000/api
+🧹 Cleanup service started for expired reservations
+🔄 Initializing automated reminder service...
+✅ Automated reminder service initialized successfully
+Executing (44c68f35-da12-41a8-95fa-87f09a2e769b): START TRANSACTION;
+🔍 [BOOKING_CONTROLLER] Received booking request:
+📊 Headers: {
+  "host": "localhost:8000",
+  "user-agent": "curl/7.81.0",
+  "accept": "*/*",
+  "content-type": "application/json",
+  "content-length": "177"
+}
+📦 Body: {
+  "tripId": 8,
+  "selectedSeats": [
+    "08"
+  ],
+  "boardingStationId": 4,
+  "droppingStationId": 19,
+  "contactPhone": "717730625",
+  "paymentMethod": "mobile_money"
+}
+👤 User: No user (guest)
+Executing (default): SELECT `Trip`.`id`, `Trip`.`departureDate`, `Trip`.`departureTime`, `Trip`.`arrivalTime`, `Trip`.`price`, `Trip`.`availableSeats`, `Trip`.`busId`, `Trip`.`routeId`, `Trip`.`createdAt`, `Trip`.`updatedAt`, `bus`.`id` AS `bus.id`, `bus`.`name` AS `bus.name`, `bus`.`licensePlate` AS `bus.licensePlate`, `bus`.`capacity` AS `bus.capacity`, `bus`.`description` AS `bus.description`, `bus`.`operator` AS `bus.operator`, `bus`.`busModel` AS `bus.busModel`, `bus`.`createdAt` AS `bus.createdAt`, `bus`.`updatedAt` AS `bus.updatedAt`, `route`.`id` AS `route.id`, `route`.`name` AS `route.name`, `route`.`fromRegionId` AS `route.fromRegionId`, `route`.`toRegionId` AS `route.toRegionId`, `route`.`distance` AS `route.distance`, `route`.`travelTime` AS `route.travelTime`, `route`.`isActive` AS `route.isActive`, `route`.`createdAt` AS `route.createdAt`, `route`.`updatedAt` AS `route.updatedAt` FROM `Trips` AS `Trip` LEFT OUTER JOIN `Buses` AS `bus` ON `Trip`.`busId` = `bus`.`id` LEFT OUTER JOIN `Routes` AS `route` ON `Trip`.`routeId` = `route`.`id` WHERE `Trip`.`id` = 8;
+Executing (44c68f35-da12-41a8-95fa-87f09a2e769b): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`seatNumber` IN ('08') AND `Seat`.`tripId` = 8 AND `Seat`.`status` = 'available';
+Executing (44c68f35-da12-41a8-95fa-87f09a2e769b): INSERT INTO `Bookings` (`id`,`bookingReference`,`totalAmount`,`status`,`paymentStatus`,`paymentMethod`,`contactEmail`,`contactPhone`,`expiresAt`,`createdAt`,`updatedAt`,`userId`,`tripId`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?);
+Executing (44c68f35-da12-41a8-95fa-87f09a2e769b): INSERT INTO `BookingPassengers` (`id`,`name`,`email`,`phone`,`gender`,`age`,`seatNumber`,`fare`,`onboardingStation`,`droppingStation`,`createdAt`,`updatedAt`,`bookingId`,`seatId`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?,?);
+Executing (44c68f35-da12-41a8-95fa-87f09a2e769b): UPDATE `Seats` SET `status`=?,`updatedAt`=? WHERE `id` IN (688)
+Executing (44c68f35-da12-41a8-95fa-87f09a2e769b): COMMIT;
+Executing (default): SELECT `Booking`.`id`, `Booking`.`bookingReference`, `Booking`.`totalAmount`, `Booking`.`status`, `Booking`.`paymentStatus`, `Booking`.`paymentMethod`, `Booking`.`contactEmail`, `Booking`.`contactPhone`, `Booking`.`specialRequests`, `Booking`.`expiresAt`, `Booking`.`confirmedAt`, `Booking`.`cancelledAt`, `Booking`.`cancellationReason`, `Booking`.`createdAt`, `Booking`.`updatedAt`, `Booking`.`userId`, `Booking`.`tripId`, `trip`.`id` AS `trip.id`, `trip`.`departureDate` AS `trip.departureDate`, `trip`.`departureTime` AS `trip.departureTime`, `trip`.`arrivalTime` AS `trip.arrivalTime`, `trip`.`price` AS `trip.price`, `trip`.`availableSeats` AS `trip.availableSeats`, `trip`.`busId` AS `trip.busId`, `trip`.`routeId` AS `trip.routeId`, `trip`.`createdAt` AS `trip.createdAt`, `trip`.`updatedAt` AS `trip.updatedAt`, `trip->bus`.`id` AS `trip.bus.id`, `trip->bus`.`name` AS `trip.bus.name`, `trip->bus`.`licensePlate` AS `trip.bus.licensePlate`, `trip->bus`.`capacity` AS `trip.bus.capacity`, `trip->bus`.`description` AS `trip.bus.description`, `trip->bus`.`operator` AS `trip.bus.operator`, `trip->bus`.`busModel` AS `trip.bus.busModel`, `trip->bus`.`createdAt` AS `trip.bus.createdAt`, `trip->bus`.`updatedAt` AS `trip.bus.updatedAt`, `trip->route`.`id` AS `trip.route.id`, `trip->route`.`name` AS `trip.route.name`, `trip->route`.`fromRegionId` AS `trip.route.fromRegionId`, `trip->route`.`toRegionId` AS `trip.route.toRegionId`, `trip->route`.`distance` AS `trip.route.distance`, `trip->route`.`travelTime` AS `trip.route.travelTime`, `trip->route`.`isActive` AS `trip.route.isActive`, `trip->route`.`createdAt` AS `trip.route.createdAt`, `trip->route`.`updatedAt` AS `trip.route.updatedAt`, `passengers`.`id` AS `passengers.id`, `passengers`.`name` AS `passengers.name`, `passengers`.`email` AS `passengers.email`, `passengers`.`phone` AS `passengers.phone`, `passengers`.`gender` AS `passengers.gender`, `passengers`.`age` AS `passengers.age`, `passengers`.`idType` AS `passengers.idType`, `passengers`.`idNumber` AS `passengers.idNumber`, `passengers`.`seatNumber` AS `passengers.seatNumber`, `passengers`.`fare` AS `passengers.fare`, `passengers`.`onboardingStation` AS `passengers.onboardingStation`, `passengers`.`droppingStation` AS `passengers.droppingStation`, `passengers`.`createdAt` AS `passengers.createdAt`, `passengers`.`updatedAt` AS `passengers.updatedAt`, `passengers`.`bookingId` AS `passengers.bookingId`, `passengers`.`seatId` AS `passengers.seatId`, `passengers->seat`.`id` AS `passengers.seat.id`, `passengers->seat`.`seatNumber` AS `passengers.seat.seatNumber`, `passengers->seat`.`status` AS `passengers.seat.status`, `passengers->seat`.`reservedBy` AS `passengers.seat.reservedBy`, `passengers->seat`.`reservedUntil` AS `passengers.seat.reservedUntil`, `passengers->seat`.`createdAt` AS `passengers.seat.createdAt`, `passengers->seat`.`updatedAt` AS `passengers.seat.updatedAt`, `passengers->seat`.`busId` AS `passengers.seat.busId`, `passengers->seat`.`tripId` AS `passengers.seat.tripId`, `passengers->seat`.`passengerId` AS `passengers.seat.passengerId` FROM `Bookings` AS `Booking` LEFT OUTER JOIN `Trips` AS `trip` ON `Booking`.`tripId` = `trip`.`id` LEFT OUTER JOIN `Buses` AS `trip->bus` ON `trip`.`busId` = `trip->bus`.`id` LEFT OUTER JOIN `Routes` AS `trip->route` ON `trip`.`routeId` = `trip->route`.`id` LEFT OUTER JOIN `BookingPassengers` AS `passengers` ON `Booking`.`id` = `passengers`.`bookingId` LEFT OUTER JOIN `Seats` AS `passengers->seat` ON `passengers`.`seatId` = `passengers->seat`.`id` WHERE `Booking`.`id` = 9;
+Executing (default): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`status` = 'reserved' AND `Seat`.`reservedUntil` < '2025-10-16 20:59:09';
+Executing (default): SELECT `id`, `bookingReference`, `totalAmount`, `status`, `paymentStatus`, `paymentMethod`, `contactEmail`, `contactPhone`, `specialRequests`, `expiresAt`, `confirmedAt`, `cancelledAt`, `cancellationReason`, `createdAt`, `updatedAt`, `userId`, `tripId` FROM `Bookings` AS `Booking` WHERE `Booking`.`status` = 'pending' AND `Booking`.`expiresAt` < '2025-10-16 20:59:09';
+Executing (3d5de4b1-aea8-4d9a-b252-5f1676865e91): START TRANSACTION;
+🔍 [BOOKING_CONTROLLER] Received booking request:
+📊 Headers: {
+  "user-agent": "Dart/3.5 (dart:io)",
+  "content-type": "application/json",
+  "accept": "application/json",
+  "accept-encoding": "gzip",
+  "content-length": "193",
+  "host": "192.168.1.137:8000"
+}
+📦 Body: {
+  "tripId": 5,
+  "userId": null,
+  "selectedSeats": [
+    "12"
+  ],
+  "boardingStationId": 4,
+  "droppingStationId": 18,
+  "contactEmail": "",
+  "contactPhone": "745368912",
+  "specialRequests": null,
+  "paymentMethod": "mobile_money"
+}
+👤 User: No user (guest)
+Executing (default): SELECT `Trip`.`id`, `Trip`.`departureDate`, `Trip`.`departureTime`, `Trip`.`arrivalTime`, `Trip`.`price`, `Trip`.`availableSeats`, `Trip`.`busId`, `Trip`.`routeId`, `Trip`.`createdAt`, `Trip`.`updatedAt`, `bus`.`id` AS `bus.id`, `bus`.`name` AS `bus.name`, `bus`.`licensePlate` AS `bus.licensePlate`, `bus`.`capacity` AS `bus.capacity`, `bus`.`description` AS `bus.description`, `bus`.`operator` AS `bus.operator`, `bus`.`busModel` AS `bus.busModel`, `bus`.`createdAt` AS `bus.createdAt`, `bus`.`updatedAt` AS `bus.updatedAt`, `route`.`id` AS `route.id`, `route`.`name` AS `route.name`, `route`.`fromRegionId` AS `route.fromRegionId`, `route`.`toRegionId` AS `route.toRegionId`, `route`.`distance` AS `route.distance`, `route`.`travelTime` AS `route.travelTime`, `route`.`isActive` AS `route.isActive`, `route`.`createdAt` AS `route.createdAt`, `route`.`updatedAt` AS `route.updatedAt` FROM `Trips` AS `Trip` LEFT OUTER JOIN `Buses` AS `bus` ON `Trip`.`busId` = `bus`.`id` LEFT OUTER JOIN `Routes` AS `route` ON `Trip`.`routeId` = `route`.`id` WHERE `Trip`.`id` = 5;
+Executing (3d5de4b1-aea8-4d9a-b252-5f1676865e91): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`seatNumber` IN ('12') AND `Seat`.`tripId` = 5 AND `Seat`.`status` = 'available';
+Executing (3d5de4b1-aea8-4d9a-b252-5f1676865e91): ROLLBACK;
+⏰ Running payment reminder check...
+❌ Payment reminder service error: EagerLoadingError [SequelizeEagerLoadingError]: Station is associated to Route using an alias. You've included an alias (fromStation), but it does not match the alias(es) defined in your association (stations).
+    at Route._getIncludedAssociation (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:574:15)
+    at Route._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:502:53)
+    at /home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:421:37
+    at Array.map (<anonymous>)
+    at Route._validateIncludedElements (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:417:39)
+    at Trip._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:557:38)
+    at /home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:421:37
+    at Array.map (<anonymous>)
+    at Trip._validateIncludedElements (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:417:39)
+    at Booking._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:557:38)
+⏰ Running trip reminder check...
+❌ Trip reminder service error: EagerLoadingError [SequelizeEagerLoadingError]: Station is associated to Route using an alias. You've included an alias (fromStation), but it does not match the alias(es) defined in your association (stations).
+    at Route._getIncludedAssociation (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:574:15)
+    at Route._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:502:53)
+    at /home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:421:37
+    at Array.map (<anonymous>)
+    at Route._validateIncludedElements (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:417:39)
+    at Trip._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:557:38)
+    at /home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:421:37
+    at Array.map (<anonymous>)
+    at Trip._validateIncludedElements (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:417:39)
+    at Trip.findAll (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:1124:12)
+⏰ Running booking cancellation check...
+❌ Booking cancellation service error: EagerLoadingError [SequelizeEagerLoadingError]: Station is associated to Route using an alias. You've included an alias (fromStation), but it does not match the alias(es) defined in your association (stations).
+    at Route._getIncludedAssociation (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:574:15)
+    at Route._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:502:53)
+    at /home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:421:37
+    at Array.map (<anonymous>)
+    at Route._validateIncludedElements (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:417:39)
+    at Trip._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:557:38)
+    at /home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:421:37
+    at Array.map (<anonymous>)
+    at Trip._validateIncludedElements (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:417:39)
+    at Booking._validateIncludedElement (/home/eric/projects/flutter/Big Projects/smart Bus/bus_booking backend/node_modules/sequelize/lib/model.js:557:38)
+Executing (79ad2d24-5f66-439a-89e8-297e937bcd1e): START TRANSACTION;
+🔍 [BOOKING_CONTROLLER] Received booking request:
+📊 Headers: {
+  "user-agent": "Dart/3.5 (dart:io)",
+  "content-type": "application/json",
+  "accept": "application/json",
+  "accept-encoding": "gzip",
+  "content-length": "198",
+  "host": "192.168.1.137:8000"
+}
+📦 Body: {
+  "tripId": 5,
+  "userId": null,
+  "selectedSeats": [
+    "12",
+    "18"
+  ],
+  "boardingStationId": 4,
+  "droppingStationId": 18,
+  "contactEmail": "",
+  "contactPhone": "789093612",
+  "specialRequests": null,
+  "paymentMethod": "mobile_money"
+}
+👤 User: No user (guest)
+Executing (default): SELECT `Trip`.`id`, `Trip`.`departureDate`, `Trip`.`departureTime`, `Trip`.`arrivalTime`, `Trip`.`price`, `Trip`.`availableSeats`, `Trip`.`busId`, `Trip`.`routeId`, `Trip`.`createdAt`, `Trip`.`updatedAt`, `bus`.`id` AS `bus.id`, `bus`.`name` AS `bus.name`, `bus`.`licensePlate` AS `bus.licensePlate`, `bus`.`capacity` AS `bus.capacity`, `bus`.`description` AS `bus.description`, `bus`.`operator` AS `bus.operator`, `bus`.`busModel` AS `bus.busModel`, `bus`.`createdAt` AS `bus.createdAt`, `bus`.`updatedAt` AS `bus.updatedAt`, `route`.`id` AS `route.id`, `route`.`name` AS `route.name`, `route`.`fromRegionId` AS `route.fromRegionId`, `route`.`toRegionId` AS `route.toRegionId`, `route`.`distance` AS `route.distance`, `route`.`travelTime` AS `route.travelTime`, `route`.`isActive` AS `route.isActive`, `route`.`createdAt` AS `route.createdAt`, `route`.`updatedAt` AS `route.updatedAt` FROM `Trips` AS `Trip` LEFT OUTER JOIN `Buses` AS `bus` ON `Trip`.`busId` = `bus`.`id` LEFT OUTER JOIN `Routes` AS `route` ON `Trip`.`routeId` = `route`.`id` WHERE `Trip`.`id` = 5;
+Executing (79ad2d24-5f66-439a-89e8-297e937bcd1e): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`seatNumber` IN ('12', '18') AND `Seat`.`tripId` = 5 AND `Seat`.`status` = 'available';
+Executing (79ad2d24-5f66-439a-89e8-297e937bcd1e): ROLLBACK;
+Executing (2b2155a1-5597-4fc2-8ddc-a5b5b023e5e1): START TRANSACTION;
+🔍 [BOOKING_CONTROLLER] Received booking request:
+📊 Headers: {
+  "user-agent": "Dart/3.5 (dart:io)",
+  "content-type": "application/json",
+  "accept": "application/json",
+  "accept-encoding": "gzip",
+  "content-length": "192",
+  "host": "192.168.1.137:8000"
+}
+📦 Body: {
+  "tripId": 5,
+  "userId": null,
+  "selectedSeats": [
+    "35"
+  ],
+  "boardingStationId": 4,
+  "droppingStationId": 18,
+  "contactEmail": "",
+  "contactPhone": "71789361",
+  "specialRequests": null,
+  "paymentMethod": "mobile_money"
+}
+👤 User: No user (guest)
+❌ [BOOKING_CONTROLLER] Validation errors: [
+  {
+    "type": "field",
+    "value": "71789361",
+    "msg": "Valid contact phone number is required",
+    "path": "contactPhone",
+    "location": "body"
+  }
+]
+Executing (2b2155a1-5597-4fc2-8ddc-a5b5b023e5e1): ROLLBACK;
+Executing (ea31b279-85ec-48d4-98a8-2fb349e0a630): START TRANSACTION;
+🔍 [BOOKING_CONTROLLER] Received booking request:
+📊 Headers: {
+  "host": "localhost:8000",
+  "user-agent": "curl/7.81.0",
+  "accept": "*/*",
+  "content-type": "application/json",
+  "content-length": "177"
+}
+📦 Body: {
+  "tripId": 8,
+  "selectedSeats": [
+    "09"
+  ],
+  "boardingStationId": 4,
+  "droppingStationId": 19,
+  "contactPhone": "717730625",
+  "paymentMethod": "mobile_money"
+}
+👤 User: No user (guest)
+Executing (default): SELECT `Trip`.`id`, `Trip`.`departureDate`, `Trip`.`departureTime`, `Trip`.`arrivalTime`, `Trip`.`price`, `Trip`.`availableSeats`, `Trip`.`busId`, `Trip`.`routeId`, `Trip`.`createdAt`, `Trip`.`updatedAt`, `bus`.`id` AS `bus.id`, `bus`.`name` AS `bus.name`, `bus`.`licensePlate` AS `bus.licensePlate`, `bus`.`capacity` AS `bus.capacity`, `bus`.`description` AS `bus.description`, `bus`.`operator` AS `bus.operator`, `bus`.`busModel` AS `bus.busModel`, `bus`.`createdAt` AS `bus.createdAt`, `bus`.`updatedAt` AS `bus.updatedAt`, `route`.`id` AS `route.id`, `route`.`name` AS `route.name`, `route`.`fromRegionId` AS `route.fromRegionId`, `route`.`toRegionId` AS `route.toRegionId`, `route`.`distance` AS `route.distance`, `route`.`travelTime` AS `route.travelTime`, `route`.`isActive` AS `route.isActive`, `route`.`createdAt` AS `route.createdAt`, `route`.`updatedAt` AS `route.updatedAt` FROM `Trips` AS `Trip` LEFT OUTER JOIN `Buses` AS `bus` ON `Trip`.`busId` = `bus`.`id` LEFT OUTER JOIN `Routes` AS `route` ON `Trip`.`routeId` = `route`.`id` WHERE `Trip`.`id` = 8;
+Executing (ea31b279-85ec-48d4-98a8-2fb349e0a630): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`seatNumber` IN ('09') AND `Seat`.`tripId` = 8 AND `Seat`.`status` = 'available';
+Executing (ea31b279-85ec-48d4-98a8-2fb349e0a630): INSERT INTO `Bookings` (`id`,`bookingReference`,`totalAmount`,`status`,`paymentStatus`,`paymentMethod`,`contactEmail`,`contactPhone`,`expiresAt`,`createdAt`,`updatedAt`,`userId`,`tripId`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?);
+Executing (ea31b279-85ec-48d4-98a8-2fb349e0a630): INSERT INTO `BookingPassengers` (`id`,`name`,`email`,`phone`,`gender`,`age`,`seatNumber`,`fare`,`onboardingStation`,`droppingStation`,`createdAt`,`updatedAt`,`bookingId`,`seatId`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?,?);
+Executing (ea31b279-85ec-48d4-98a8-2fb349e0a630): UPDATE `Seats` SET `status`=?,`updatedAt`=? WHERE `id` IN (689)
+Executing (ea31b279-85ec-48d4-98a8-2fb349e0a630): COMMIT;
+Executing (default): SELECT `Booking`.`id`, `Booking`.`bookingReference`, `Booking`.`totalAmount`, `Booking`.`status`, `Booking`.`paymentStatus`, `Booking`.`paymentMethod`, `Booking`.`contactEmail`, `Booking`.`contactPhone`, `Booking`.`specialRequests`, `Booking`.`expiresAt`, `Booking`.`confirmedAt`, `Booking`.`cancelledAt`, `Booking`.`cancellationReason`, `Booking`.`createdAt`, `Booking`.`updatedAt`, `Booking`.`userId`, `Booking`.`tripId`, `trip`.`id` AS `trip.id`, `trip`.`departureDate` AS `trip.departureDate`, `trip`.`departureTime` AS `trip.departureTime`, `trip`.`arrivalTime` AS `trip.arrivalTime`, `trip`.`price` AS `trip.price`, `trip`.`availableSeats` AS `trip.availableSeats`, `trip`.`busId` AS `trip.busId`, `trip`.`routeId` AS `trip.routeId`, `trip`.`createdAt` AS `trip.createdAt`, `trip`.`updatedAt` AS `trip.updatedAt`, `trip->bus`.`id` AS `trip.bus.id`, `trip->bus`.`name` AS `trip.bus.name`, `trip->bus`.`licensePlate` AS `trip.bus.licensePlate`, `trip->bus`.`capacity` AS `trip.bus.capacity`, `trip->bus`.`description` AS `trip.bus.description`, `trip->bus`.`operator` AS `trip.bus.operator`, `trip->bus`.`busModel` AS `trip.bus.busModel`, `trip->bus`.`createdAt` AS `trip.bus.createdAt`, `trip->bus`.`updatedAt` AS `trip.bus.updatedAt`, `trip->route`.`id` AS `trip.route.id`, `trip->route`.`name` AS `trip.route.name`, `trip->route`.`fromRegionId` AS `trip.route.fromRegionId`, `trip->route`.`toRegionId` AS `trip.route.toRegionId`, `trip->route`.`distance` AS `trip.route.distance`, `trip->route`.`travelTime` AS `trip.route.travelTime`, `trip->route`.`isActive` AS `trip.route.isActive`, `trip->route`.`createdAt` AS `trip.route.createdAt`, `trip->route`.`updatedAt` AS `trip.route.updatedAt`, `passengers`.`id` AS `passengers.id`, `passengers`.`name` AS `passengers.name`, `passengers`.`email` AS `passengers.email`, `passengers`.`phone` AS `passengers.phone`, `passengers`.`gender` AS `passengers.gender`, `passengers`.`age` AS `passengers.age`, `passengers`.`idType` AS `passengers.idType`, `passengers`.`idNumber` AS `passengers.idNumber`, `passengers`.`seatNumber` AS `passengers.seatNumber`, `passengers`.`fare` AS `passengers.fare`, `passengers`.`onboardingStation` AS `passengers.onboardingStation`, `passengers`.`droppingStation` AS `passengers.droppingStation`, `passengers`.`createdAt` AS `passengers.createdAt`, `passengers`.`updatedAt` AS `passengers.updatedAt`, `passengers`.`bookingId` AS `passengers.bookingId`, `passengers`.`seatId` AS `passengers.seatId`, `passengers->seat`.`id` AS `passengers.seat.id`, `passengers->seat`.`seatNumber` AS `passengers.seat.seatNumber`, `passengers->seat`.`status` AS `passengers.seat.status`, `passengers->seat`.`reservedBy` AS `passengers.seat.reservedBy`, `passengers->seat`.`reservedUntil` AS `passengers.seat.reservedUntil`, `passengers->seat`.`createdAt` AS `passengers.seat.createdAt`, `passengers->seat`.`updatedAt` AS `passengers.seat.updatedAt`, `passengers->seat`.`busId` AS `passengers.seat.busId`, `passengers->seat`.`tripId` AS `passengers.seat.tripId`, `passengers->seat`.`passengerId` AS `passengers.seat.passengerId` FROM `Bookings` AS `Booking` LEFT OUTER JOIN `Trips` AS `trip` ON `Booking`.`tripId` = `trip`.`id` LEFT OUTER JOIN `Buses` AS `trip->bus` ON `trip`.`busId` = `trip->bus`.`id` LEFT OUTER JOIN `Routes` AS `trip->route` ON `trip`.`routeId` = `trip->route`.`id` LEFT OUTER JOIN `BookingPassengers` AS `passengers` ON `Booking`.`id` = `passengers`.`bookingId` LEFT OUTER JOIN `Seats` AS `passengers->seat` ON `passengers`.`seatId` = `passengers->seat`.`id` WHERE `Booking`.`id` = 10;
+Executing (default): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`status` = 'reserved' AND `Seat`.`reservedUntil` < '2025-10-16 21:04:09';
+Executing (default): SELECT `id`, `bookingReference`, `totalAmount`, `status`, `paymentStatus`, `paymentMethod`, `contactEmail`, `contactPhone`, `specialRequests`, `expiresAt`, `confirmedAt`, `cancelledAt`, `cancellationReason`, `createdAt`, `updatedAt`, `userId`, `tripId` FROM `Bookings` AS `Booking` WHERE `Booking`.`status` = 'pending' AND `Booking`.`expiresAt` < '2025-10-16 21:04:09';
+Received date: 2025-10-17
+Executing (default): SELECT `Trip`.`id`, `Trip`.`departureDate`, `Trip`.`departureTime`, `Trip`.`arrivalTime`, `Trip`.`price`, `Trip`.`availableSeats`, `Trip`.`busId`, `Trip`.`routeId`, `Trip`.`createdAt`, `Trip`.`updatedAt`, `bus`.`id` AS `bus.id`, `bus`.`name` AS `bus.name`, `bus`.`licensePlate` AS `bus.licensePlate`, `bus`.`description` AS `bus.description`, `bus`.`capacity` AS `bus.capacity`, `bus`.`busModel` AS `bus.busModel`, `bus`.`operator` AS `bus.operator`, `bus->amenities`.`id` AS `bus.amenities.id`, `bus->amenities`.`name` AS `bus.amenities.name`, `bus->amenities`.`description` AS `bus.amenities.description`, `bus->amenities`.`icon` AS `bus.amenities.icon`, `bus->amenities->mapping`.`id` AS `bus.amenities.mapping.id`, `bus->amenities->mapping`.`is_available` AS `bus.amenities.mapping.isAvailable`, `bus->amenities->mapping`.`additional_info` AS `bus.amenities.mapping.additionalInfo`, `seats`.`id` AS `seats.id`, `seats`.`seatNumber` AS `seats.seatNumber`, `seats`.`status` AS `seats.status`, `route`.`id` AS `route.id`, `route`.`name` AS `route.name`, `route`.`distance` AS `route.distance`, `route`.`travelTime` AS `route.travelTime`, `route`.`fromRegionId` AS `route.fromRegionId`, `route`.`toRegionId` AS `route.toRegionId`, `route->fromRegion`.`id` AS `route.fromRegion.id`, `route->fromRegion`.`name` AS `route.fromRegion.name`, `route->fromRegion`.`code` AS `route.fromRegion.code`, `route->toRegion`.`id` AS `route.toRegion.id`, `route->toRegion`.`name` AS `route.toRegion.name`, `route->toRegion`.`code` AS `route.toRegion.code`, `route->routeStations`.`routeId` AS `route.routeStations.routeId`, `route->routeStations`.`stationId` AS `route.routeStations.stationId`, `route->routeStations`.`sequenceOrder` AS `route.routeStations.sequenceOrder`, `route->routeStations`.`distanceFromStart` AS `route.routeStations.distanceFromStart`, `route->routeStations`.`travelTimeFromStart` AS `route.routeStations.travelTimeFromStart`, `route->routeStations`.`fare` AS `route.routeStations.fare`, `route->routeStations`.`isPickupPoint` AS `route.routeStations.isPickupPoint`, `route->routeStations`.`isDropoffPoint` AS `route.routeStations.isDropoffPoint`, `route->routeStations`.`createdAt` AS `route.routeStations.createdAt`, `route->routeStations`.`updatedAt` AS `route.routeStations.updatedAt`, `route->routeStations->station`.`id` AS `route.routeStations.station.id`, `route->routeStations->station`.`name` AS `route.routeStations.station.name`, `route->routeStations->station`.`address` AS `route.routeStations.station.address`, `route->routeStations->station`.`isTerminal` AS `route.routeStations.station.isTerminal`, `route->routeStations->station`.`regionId` AS `route.routeStations.station.regionId`, `route->routeStations->station->region`.`id` AS `route.routeStations.station.region.id`, `route->routeStations->station->region`.`name` AS `route.routeStations.station.region.name`, `route->routeStations->station->region`.`code` AS `route.routeStations.station.region.code` FROM `Trips` AS `Trip` LEFT OUTER JOIN `Buses` AS `bus` ON `Trip`.`busId` = `bus`.`id` LEFT OUTER JOIN ( `bus_amenity_mappings` AS `bus->amenities->mapping` INNER JOIN `bus_amenities` AS `bus->amenities` ON `bus->amenities`.`id` = `bus->amenities->mapping`.`amenity_id` AND `bus->amenities->mapping`.`is_available` = true) ON `bus`.`id` = `bus->amenities->mapping`.`bus_id` LEFT OUTER JOIN `Seats` AS `seats` ON `Trip`.`id` = `seats`.`tripId` LEFT OUTER JOIN `Routes` AS `route` ON `Trip`.`routeId` = `route`.`id` LEFT OUTER JOIN `Regions` AS `route->fromRegion` ON `route`.`fromRegionId` = `route->fromRegion`.`id` LEFT OUTER JOIN `Regions` AS `route->toRegion` ON `route`.`toRegionId` = `route->toRegion`.`id` LEFT OUTER JOIN `RouteStations` AS `route->routeStations` ON `route`.`id` = `route->routeStations`.`routeId` LEFT OUTER JOIN `Stations` AS `route->routeStations->station` ON `route->routeStations`.`stationId` = `route->routeStations->station`.`id` LEFT OUTER JOIN `Regions` AS `route->routeStations->station->region` ON `route->routeStations->station`.`regionId` = `route->routeStations->station->region`.`id` WHERE (DATE(`departureDate`) = '2025-10-17');
+Executing (3dc3559a-d84c-4f4c-b46f-717fbac8b3a7): START TRANSACTION;
+🔍 [BOOKING_CONTROLLER] Received booking request:
+📊 Headers: {
+  "user-agent": "Dart/3.5 (dart:io)",
+  "content-type": "application/json",
+  "accept": "application/json",
+  "accept-encoding": "gzip",
+  "content-length": "178",
+  "host": "192.168.1.137:8000"
+}
+📦 Body: {
+  "tripId": 10,
+  "selectedSeats": [
+    "02"
+  ],
+  "boardingStationId": 1,
+  "droppingStationId": 18,
+  "contactEmail": "",
+  "contactPhone": "756368512",
+  "paymentMethod": "mobile_money",
+  "specialRequests": ""
+}
+👤 User: No user (guest)
+Executing (default): SELECT `Trip`.`id`, `Trip`.`departureDate`, `Trip`.`departureTime`, `Trip`.`arrivalTime`, `Trip`.`price`, `Trip`.`availableSeats`, `Trip`.`busId`, `Trip`.`routeId`, `Trip`.`createdAt`, `Trip`.`updatedAt`, `bus`.`id` AS `bus.id`, `bus`.`name` AS `bus.name`, `bus`.`licensePlate` AS `bus.licensePlate`, `bus`.`capacity` AS `bus.capacity`, `bus`.`description` AS `bus.description`, `bus`.`operator` AS `bus.operator`, `bus`.`busModel` AS `bus.busModel`, `bus`.`createdAt` AS `bus.createdAt`, `bus`.`updatedAt` AS `bus.updatedAt`, `route`.`id` AS `route.id`, `route`.`name` AS `route.name`, `route`.`fromRegionId` AS `route.fromRegionId`, `route`.`toRegionId` AS `route.toRegionId`, `route`.`distance` AS `route.distance`, `route`.`travelTime` AS `route.travelTime`, `route`.`isActive` AS `route.isActive`, `route`.`createdAt` AS `route.createdAt`, `route`.`updatedAt` AS `route.updatedAt` FROM `Trips` AS `Trip` LEFT OUTER JOIN `Buses` AS `bus` ON `Trip`.`busId` = `bus`.`id` LEFT OUTER JOIN `Routes` AS `route` ON `Trip`.`routeId` = `route`.`id` WHERE `Trip`.`id` = 10;
+Executing (3dc3559a-d84c-4f4c-b46f-717fbac8b3a7): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`seatNumber` IN ('02') AND `Seat`.`tripId` = 10 AND `Seat`.`status` = 'available';
+Executing (3dc3559a-d84c-4f4c-b46f-717fbac8b3a7): INSERT INTO `Bookings` (`id`,`bookingReference`,`totalAmount`,`status`,`paymentStatus`,`paymentMethod`,`contactEmail`,`contactPhone`,`specialRequests`,`expiresAt`,`createdAt`,`updatedAt`,`userId`,`tripId`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?,?);
+Executing (3dc3559a-d84c-4f4c-b46f-717fbac8b3a7): INSERT INTO `BookingPassengers` (`id`,`name`,`email`,`phone`,`gender`,`age`,`seatNumber`,`fare`,`onboardingStation`,`droppingStation`,`createdAt`,`updatedAt`,`bookingId`,`seatId`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?,?);
+Executing (3dc3559a-d84c-4f4c-b46f-717fbac8b3a7): UPDATE `Seats` SET `status`=?,`updatedAt`=? WHERE `id` IN (732)
+Executing (3dc3559a-d84c-4f4c-b46f-717fbac8b3a7): COMMIT;
+Executing (default): SELECT `Booking`.`id`, `Booking`.`bookingReference`, `Booking`.`totalAmount`, `Booking`.`status`, `Booking`.`paymentStatus`, `Booking`.`paymentMethod`, `Booking`.`contactEmail`, `Booking`.`contactPhone`, `Booking`.`specialRequests`, `Booking`.`expiresAt`, `Booking`.`confirmedAt`, `Booking`.`cancelledAt`, `Booking`.`cancellationReason`, `Booking`.`createdAt`, `Booking`.`updatedAt`, `Booking`.`userId`, `Booking`.`tripId`, `trip`.`id` AS `trip.id`, `trip`.`departureDate` AS `trip.departureDate`, `trip`.`departureTime` AS `trip.departureTime`, `trip`.`arrivalTime` AS `trip.arrivalTime`, `trip`.`price` AS `trip.price`, `trip`.`availableSeats` AS `trip.availableSeats`, `trip`.`busId` AS `trip.busId`, `trip`.`routeId` AS `trip.routeId`, `trip`.`createdAt` AS `trip.createdAt`, `trip`.`updatedAt` AS `trip.updatedAt`, `trip->bus`.`id` AS `trip.bus.id`, `trip->bus`.`name` AS `trip.bus.name`, `trip->bus`.`licensePlate` AS `trip.bus.licensePlate`, `trip->bus`.`capacity` AS `trip.bus.capacity`, `trip->bus`.`description` AS `trip.bus.description`, `trip->bus`.`operator` AS `trip.bus.operator`, `trip->bus`.`busModel` AS `trip.bus.busModel`, `trip->bus`.`createdAt` AS `trip.bus.createdAt`, `trip->bus`.`updatedAt` AS `trip.bus.updatedAt`, `trip->route`.`id` AS `trip.route.id`, `trip->route`.`name` AS `trip.route.name`, `trip->route`.`fromRegionId` AS `trip.route.fromRegionId`, `trip->route`.`toRegionId` AS `trip.route.toRegionId`, `trip->route`.`distance` AS `trip.route.distance`, `trip->route`.`travelTime` AS `trip.route.travelTime`, `trip->route`.`isActive` AS `trip.route.isActive`, `trip->route`.`createdAt` AS `trip.route.createdAt`, `trip->route`.`updatedAt` AS `trip.route.updatedAt`, `passengers`.`id` AS `passengers.id`, `passengers`.`name` AS `passengers.name`, `passengers`.`email` AS `passengers.email`, `passengers`.`phone` AS `passengers.phone`, `passengers`.`gender` AS `passengers.gender`, `passengers`.`age` AS `passengers.age`, `passengers`.`idType` AS `passengers.idType`, `passengers`.`idNumber` AS `passengers.idNumber`, `passengers`.`seatNumber` AS `passengers.seatNumber`, `passengers`.`fare` AS `passengers.fare`, `passengers`.`onboardingStation` AS `passengers.onboardingStation`, `passengers`.`droppingStation` AS `passengers.droppingStation`, `passengers`.`createdAt` AS `passengers.createdAt`, `passengers`.`updatedAt` AS `passengers.updatedAt`, `passengers`.`bookingId` AS `passengers.bookingId`, `passengers`.`seatId` AS `passengers.seatId`, `passengers->seat`.`id` AS `passengers.seat.id`, `passengers->seat`.`seatNumber` AS `passengers.seat.seatNumber`, `passengers->seat`.`status` AS `passengers.seat.status`, `passengers->seat`.`reservedBy` AS `passengers.seat.reservedBy`, `passengers->seat`.`reservedUntil` AS `passengers.seat.reservedUntil`, `passengers->seat`.`createdAt` AS `passengers.seat.createdAt`, `passengers->seat`.`updatedAt` AS `passengers.seat.updatedAt`, `passengers->seat`.`busId` AS `passengers.seat.busId`, `passengers->seat`.`tripId` AS `passengers.seat.tripId`, `passengers->seat`.`passengerId` AS `passengers.seat.passengerId` FROM `Bookings` AS `Booking` LEFT OUTER JOIN `Trips` AS `trip` ON `Booking`.`tripId` = `trip`.`id` LEFT OUTER JOIN `Buses` AS `trip->bus` ON `trip`.`busId` = `trip->bus`.`id` LEFT OUTER JOIN `Routes` AS `trip->route` ON `trip`.`routeId` = `trip->route`.`id` LEFT OUTER JOIN `BookingPassengers` AS `passengers` ON `Booking`.`id` = `passengers`.`bookingId` LEFT OUTER JOIN `Seats` AS `passengers->seat` ON `passengers`.`seatId` = `passengers->seat`.`id` WHERE `Booking`.`id` = 11;
+Executing (default): SELECT `id`, `seatNumber`, `status`, `reservedBy`, `reservedUntil`, `createdAt`, `updatedAt`, `busId`, `tripId`, `passengerId` FROM `Seats` AS `Seat` WHERE `Seat`.`status` = 'reserved' AND `Seat`.`reservedUntil` < '2025-10-16 21:09:09';
+Executing (default): SELECT `id`, `bookingReference`, `totalAmount`, `status`, `paymentStatus`, `paymentMethod`, `contactEmail`, `contactPhone`, `specialRequests`, `expiresAt`, `confirmedAt`, `cancelledAt`, `cancellationReason`, `createdAt`, `updatedAt`, `userId`, `tripId` FROM `Bookings` AS `Booking` WHERE `Booking`.`status` = 'pending' AND `Booking`.`expiresAt` < '2025-10-16 21:09:09';

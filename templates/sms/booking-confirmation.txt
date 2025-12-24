@@ -1,0 +1,8 @@
+// Booking Confirmation SMS
+Hello {{customerName}}! Your bus booking is CONFIRMED. 
+Reference: {{bookingReference}}
+Route: {{route.fromLocation}} to {{route.toLocation}}
+Date: {{trip.departureDate}} at {{trip.departureTime}}
+Seats: {{seatNumbers}}
+Amount: {{currency}} {{totalAmount}}
+Have a great trip! - {{companyName}}

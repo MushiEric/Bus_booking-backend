@@ -1,0 +1,8 @@
+// Trip Reminder SMS
+REMINDER: Your bus departs in {{hoursRemaining}} hours!
+Route: {{route.fromLocation}} to {{route.toLocation}} 
+Departure: {{trip.departureDate}} at {{trip.departureTime}}
+Boarding: {{boardingLocation}} (arrive 15 mins early)
+Seats: {{seatNumbers}}
+Reference: {{bookingReference}}
+Have a safe trip! - {{companyName}}

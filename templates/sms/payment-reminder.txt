@@ -1,0 +1,7 @@
+// Payment Reminder SMS
+URGENT: Payment required for booking {{bookingReference}}!
+Amount: {{currency}} {{amountDue}}
+Deadline: {{paymentDeadline}} ({{hoursRemaining}} hours left)
+Pay now: {{paymentLink}}
+Risk of cancellation if not paid on time.
+Questions? Call +255 123 456 789 - {{companyName}}

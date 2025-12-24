@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #2563eb; color: white; padding: 20px; text-align: center; }
+        .content { background: #f8f9fa; padding: 20px; }
+        .booking-details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #2563eb; }
+        .passenger-info { background: #e3f2fd; padding: 10px; margin: 10px 0; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .button { display: inline-block; padding: 10px 20px; background: #2563eb; color: white; text-decoration: none; border-radius: 5px; }
+        .status { padding: 5px 10px; border-radius: 15px; font-weight: bold; }
+        .status.confirmed { background: #d4edda; color: #155724; }
+        .status.pending { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚌 {{companyName}}</h1>
+            <h2>Booking Confirmation</h2>
+        </div>
+        
+        <div class="content">
+            <h3>Hello {{customerName}},</h3>
+            <p>Your bus booking has been successfully created! Here are your booking details:</p>
+            
+            <div class="booking-details">
+                <h4>📋 Booking Information</h4>
+                <p><strong>Booking Reference:</strong> {{bookingReference}}</p>
+                <p><strong>Status:</strong> <span class="status {{bookingStatus}}">{{bookingStatusText}}</span></p>
+                <p><strong>Total Amount:</strong> {{currency}} {{totalAmount}}</p>
+                <p><strong>Booking Date:</strong> {{bookingDate}}</p>
+            </div>
+            
+            <div class="booking-details">
+                <h4>🚌 Trip Details</h4>
+                <p><strong>Route:</strong> {{route.fromLocation}} → {{route.toLocation}}</p>
+                <p><strong>Bus:</strong> {{bus.name}} ({{bus.licensePlate}})</p>
+                <p><strong>Departure Date:</strong> {{trip.departureDate}}</p>
+                <p><strong>Departure Time:</strong> {{trip.departureTime}}</p>
+                <p><strong>Estimated Arrival:</strong> {{trip.arrivalTime}}</p>
+                {{#if route.distance}}
+                <p><strong>Distance:</strong> {{route.distance}} km</p>
+                {{/if}}
+                {{#if route.travelTime}}
+                <p><strong>Travel Time:</strong> {{route.travelTime}}</p>
+                {{/if}}
+            </div>
+            
+            <div class="booking-details">
+                <h4>👥 Passenger Information</h4>
+                {{#each passengers}}
+                <div class="passenger-info">
+                    <p><strong>Name:</strong> {{this.name}}</p>
+                    <p><strong>Seat:</strong> {{this.seatNumber}}</p>
+                    <p><strong>Boarding:</strong> {{this.onboardingStation}}</p>
+                    <p><strong>Dropping:</strong> {{this.droppingStation}}</p>
+                    <p><strong>Fare:</strong> {{../currency}} {{this.fare}}</p>
+                </div>
+                {{/each}}
+            </div>
+            
+            {{#if paymentRequired}}
+            <div class="booking-details" style="border-left-color: #dc3545;">
+                <h4>💳 Payment Required</h4>
+                <p>Your booking is confirmed but payment is still required within 24 hours.</p>
+                <p><strong>Amount Due:</strong> {{currency}} {{amountDue}}</p>
+                <a href="{{paymentLink}}" class="button">Complete Payment</a>
+            </div>
+            {{/if}}
+            
+            <div class="booking-details">
+                <h4>📱 Important Information</h4>
+                <ul>
+                    <li>Please arrive at the departure point 30 minutes before departure</li>
+                    <li>Carry a valid ID for verification</li>
+                    <li>Keep this confirmation for your records</li>
+                    {{#if paymentRequired}}
+                    <li>Complete payment to secure your seats</li>
+                    {{/if}}
+                </ul>
+            </div>
+            
+            <p>If you have any questions or need to make changes, please contact our customer support.</p>
+            <p><strong>Support:</strong> +255 123 456 789 | support@smartbusbooking.com</p>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; {{year}} {{companyName}}. All rights reserved.</p>
+            <p>Safe travels! 🌟</p>
+        </div>
+    </div>
+</body>
+</html>

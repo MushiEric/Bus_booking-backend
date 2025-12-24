@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #10b981; color: white; padding: 20px; text-align: center; }
+        .content { background: #f8f9fa; padding: 20px; }
+        .payment-details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #10b981; }
+        .success-badge { background: #d1fae5; color: #065f46; padding: 10px; border-radius: 5px; text-align: center; margin: 15px 0; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .receipt { background: #f3f4f6; padding: 15px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ {{companyName}}</h1>
+            <h2>Payment Successful!</h2>
+        </div>
+        
+        <div class="content">
+            <div class="success-badge">
+                <h3>🎉 Payment Confirmed</h3>
+                <p>Your payment has been successfully processed and your booking is now confirmed!</p>
+            </div>
+            
+            <h3>Hello {{customerName}},</h3>
+            <p>Thank you for your payment. Your bus booking is now fully confirmed and your seats are secured.</p>
+            
+            <div class="payment-details">
+                <h4>💳 Payment Details</h4>
+                <p><strong>Payment Reference:</strong> {{paymentReference}}</p>
+                <p><strong>Transaction ID:</strong> {{transactionId}}</p>
+                <p><strong>Amount Paid:</strong> {{currency}} {{amountPaid}}</p>
+                <p><strong>Payment Method:</strong> {{paymentMethod}}</p>
+                <p><strong>Payment Date:</strong> {{paymentDate}}</p>
+                <p><strong>Status:</strong> <span style="color: #10b981; font-weight: bold;">PAID ✓</span></p>
+            </div>
+            
+            <div class="payment-details">
+                <h4>📋 Booking Summary</h4>
+                <p><strong>Booking Reference:</strong> {{bookingReference}}</p>
+                <p><strong>Route:</strong> {{route.fromLocation}} → {{route.toLocation}}</p>
+                <p><strong>Departure:</strong> {{trip.departureDate}} at {{trip.departureTime}}</p>
+                <p><strong>Passengers:</strong> {{passengerCount}}</p>
+                <p><strong>Seats:</strong> {{seatNumbers}}</p>
+            </div>
+            
+            <div class="receipt">
+                <h4>🧾 Payment Receipt</h4>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 8px;"><strong>Booking Fee</strong></td>
+                        <td style="padding: 8px; text-align: right;">{{currency}} {{bookingAmount}}</td>
+                    </tr>
+                    {{#if serviceFee}}
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 8px;">Service Fee</td>
+                        <td style="padding: 8px; text-align: right;">{{currency}} {{serviceFee}}</td>
+                    </tr>
+                    {{/if}}
+                    {{#if taxes}}
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 8px;">Taxes</td>
+                        <td style="padding: 8px; text-align: right;">{{currency}} {{taxes}}</td>
+                    </tr>
+                    {{/if}}
+                    <tr style="border-top: 2px solid #10b981; font-weight: bold;">
+                        <td style="padding: 8px;"><strong>Total Paid</strong></td>
+                        <td style="padding: 8px; text-align: right;"><strong>{{currency}} {{totalAmount}}</strong></td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="payment-details">
+                <h4>📱 What's Next?</h4>
+                <ul>
+                    <li>Your booking is confirmed and seats are reserved</li>
+                    <li>You will receive a trip reminder 24 hours before departure</li>
+                    <li>Arrive 30 minutes early at the departure point</li>
+                    <li>Bring a valid ID for verification</li>
+                    <li>Show this confirmation email or your booking reference</li>
+                </ul>
+            </div>
+            
+            <p>Need to make changes or have questions? Contact our support team:</p>
+            <p><strong>Support:</strong> +255 123 456 789 | support@smartbusbooking.com</p>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; {{year}} {{companyName}}. All rights reserved.</p>
+            <p>Thank you for choosing us! Have a safe journey! 🚌✨</p>
+        </div>
+    </div>
+</body>
+</html>

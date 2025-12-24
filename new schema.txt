@@ -1,0 +1,442 @@
+
+
+### 1. **User** 
+```javascript
+User {
+  id (Primary Key)
+  email (unique)
+  first_name
+  last_name
+  phone (unique)
+  password_hash
+  role_id (Foreign Key to Roles)
+  email_verified (boolean, default: false)
+  phone_verified (boolean, default: false)
+  notification_preferences (JSON: {
+    sms_enabled: true,
+    email_enabled: false,
+    push_enabled: true,
+    reminder_before_departure: true,
+    trip_changes: true,
+    promotions: false
+  })
+  preferred_language (en, sw)
+  status (active/inactive)
+  created_at
+  updated_at
+
+  // Associations
+  role → belongs to Roles
+  bookings → has many Booking
+  cancellations → has many Cancellation
+  notifications → has many Notification
+  operator → has one Operator (if role is operator)
+}
+```
+
+### 2. **Roles**
+```javascript
+Roles {
+  id (Primary Key)
+  name (admin, operator, customer)
+  status (1,0)
+
+  // Associations
+  users → has many User
+}
+```
+
+### 3. **Operator**
+```javascript
+Operator {
+  id (Primary Key)
+  user_id (Foreign Key to User) // The operator admin user
+  company_name
+  tin_number (9 digits, unique)
+  operator_email
+  office_address
+  contact_phone
+  license_number
+  status (active/inactive/under_review)
+  created_at
+
+  // Associations
+  user → belongs to User
+  buses → has many Bus
+  routes → has many Route
+  stations → has many Station
+  cancellation_policies → has many CancellationPolicy
+}
+```
+
+### 4. **Region**
+```javascript
+Region {
+  id (Primary Key)
+  name (unique)
+  status (active/inactive)
+
+  // Associations
+  stations → has many Station
+  origin_routes → has many Route (as origin)
+  destination_routes → has many Route (as destination)
+}
+```
+
+### 5. **Station**
+```javascript
+Station {
+  id (Primary Key)
+  operator_id (Foreign Key to Operator)
+  region_id (Foreign Key to Region)
+  name (e.g., "Ubungo Terminal", "Mbezi Luis")
+  address
+  contact_phone
+  status (active/inactive)
+
+  // Associations
+  operator → belongs to Operator
+  region → belongs to Region
+  boarding_points → has many BoardingPoint
+}
+```
+
+### 6. **Bus**
+```javascript
+Bus {
+  id (Primary Key)
+  operator_id (Foreign Key to Operator)
+  name
+  license_plate (unique)
+  total_seats
+  bus_model
+  bus_class (e.g., 'luxury', 'standard', 'sleeper')
+  amenities (JSON: ['AC', 'WiFi', 'Charging Ports', 'TV'])
+  status (active, maintenance, inactive)
+  created_at
+
+  // Associations
+  operator → belongs to Operator
+  seats → has many Seat
+  trips → has many Trip
+  original_trips → has many Trip (as original_bus)
+}
+```
+
+### 7. **Route**
+```javascript
+Route {
+  id (Primary Key)
+  operator_id (Foreign Key to Operator)
+  origin_region_id (Foreign Key to Region)
+  destination_region_id (Foreign Key to Region)
+  distance_km
+  duration_hours
+  route_code (e.g., "DAR-MWANZA-001")
+  route_stops ->has many RouteStop
+  //this help when user search from any route stops to get a trip
+  status (active/inactive)
+
+  // Associations
+  operator → belongs to Operator
+  origin_region → belongs to Region
+  destination_region → belongs to Region
+  trips → has many Trip
+  boarding_points → has many BoardingPoint
+}
+```
+
+### 8. **BoardingPoint**
+```javascript
+BoardingPoint {
+  id (Primary Key)
+  route_id (Foreign Key to Route)
+  station_id (Foreign Key to Station)
+  type (pickup, dropoff, both)
+  sequence_order (1,2,3...)
+  arrival_time_offset (hours from trip start)
+  fare_surcharge (additional cost for this point)
+
+  // Associations
+  route → belongs to Route
+  station → belongs to Station
+  pickup_bookings → has many Booking (as pickup_point)
+  dropoff_bookings → has many Booking (as dropoff_point)
+}
+```
+
+### 9. **Trip**
+```javascript
+Trip {
+  id (Primary Key)
+  bus_id (Foreign Key to Bus)
+  route_id (Foreign Key to Route)
+  departure_time (DateTime)
+  arrival_time (DateTime)
+  base_fare
+  available_seats
+  trip_status (scheduled, departed, arrived, cancelled)
+  original_bus_id (Foreign Key to Bus, nullable) // For tracking changes
+  original_departure_time (DateTime, nullable) // For tracking changes
+  change_reason (maintenance, operational, weather)
+  last_modified_by (Foreign Key to User, nullable)
+  last_modified_at (DateTime, nullable)
+  created_at
+
+  // Associations
+  bus → belongs to Bus
+  original_bus → belongs to Bus
+  route → belongs to Route
+  bookings → has many Booking
+  notifications → has many Notification
+  modified_by → belongs to User
+}
+```
+
+### 10. **Seat**
+```javascript
+Seat {
+  id (Primary Key)
+  bus_id (Foreign Key to Bus)
+  seat_number (e.g., "A1", "B2")
+  seat_type (window, aisle, sleeper_upper, sleeper_lower)
+  status (active, inactive)
+
+  // Associations
+  bus → belongs to Bus
+  passengers → has many Passenger
+}
+```
+
+### 11. **Booking**
+```javascript
+Booking {
+  id (Primary Key)
+  user_id (Foreign Key to User)
+  trip_id (Foreign Key to Trip)
+  booking_reference (unique, for customers: e.g., "TZBUS-ABC123")
+  booking_status (confirmed, pending, cancelled, no_show)
+  total_amount
+  number_of_seats
+  payment_status (pending, paid, failed, refunded)
+  pickup_point_id (Foreign Key to BoardingPoint)
+  dropoff_point_id (Foreign Key to BoardingPoint)
+  created_at
+
+  // Associations
+  user → belongs to User
+  trip → belongs to Trip
+  passengers → has many Passenger
+  payments → has many Payment
+  cancellations → has many Cancellation
+  tickets → has many Ticket
+  notifications → has many Notification
+  pickup_point → belongs to BoardingPoint
+  dropoff_point → belongs to BoardingPoint
+}
+```
+
+### 12. **Passenger**
+```javascript
+Passenger {
+  id (Primary Key)
+  booking_id (Foreign Key to Booking)
+  seat_id (Foreign Key to Seat, nullable)
+  first_name
+  last_name
+  phone_number
+  email (optional)
+  gender (male, female, other)
+  passenger_type (adult, child, infant)
+  id_type (passport, driver_license, voter_id, none)
+  id_number (for verification)
+  age
+
+  // Associations
+  booking → belongs to Booking
+  seat → belongs to Seat
+  tickets → has many Ticket
+}
+```
+
+### 13. **Payment**
+```javascript
+Payment {
+  id (Primary Key)
+  booking_id (Foreign Key to Booking)
+  amount
+  payment_method (airtelmoney, mpesa, tigopesa, halopesa, mpesa, mix_by_yas, card)
+  provider_transaction_id
+  customer_phone (mobile number used for payment)
+  status (pending, success, failed, refunded)
+  paid_at
+  created_at
+
+  // Associations
+  booking → belongs to Booking
+}
+```
+
+### 14. **CancellationPolicy**
+```javascript
+CancellationPolicy {
+  id (Primary Key)
+  operator_id (Foreign Key to Operator)
+  hours_before_departure
+  refund_percentage
+  policy_name (e.g., "Standard 24-hour", "Flexible 6-hour")
+  is_active
+
+  // Associations
+  operator → belongs to Operator
+}
+```
+
+### 15. **Cancellation**
+```javascript
+Cancellation {
+  id (Primary Key)
+  booking_id (Foreign Key to Booking)
+  cancelled_by_user_id (Foreign Key to User)
+  refund_amount
+  cancellation_reason
+  cancelled_at
+
+  // Associations
+  booking → belongs to Booking
+  cancelled_by → belongs to User
+}
+```
+
+### 16. **Ticket**
+```javascript
+Ticket {
+  id (Primary Key)
+  booking_id (Foreign Key to Booking)
+  passenger_id (Foreign Key to Passenger)
+  ticket_number (unique, e.g., "TKT-TZ-001234")
+  qr_code_data (for scanning)
+  boarding_time (DateTime)
+  trip_details (JSON summary of trip)
+  status (active, used, cancelled)
+  issued_at
+
+  // Associations
+  booking → belongs to Booking
+  passenger → belongs to Passenger
+}
+```
+
+### 17. **NotificationTemplate**
+```javascript
+NotificationTemplate {
+  id (Primary Key)
+  name (e.g., 'departure_reminder', 'bus_change', 'trip_cancelled')
+  title_template
+  message_template
+  language (en, sw)
+  type (sms, email, push, in_app)
+  is_active
+  created_at
+
+  // Associations
+  notifications → has many Notification
+}
+```
+
+### 18. **Notification**
+```javascript
+Notification {
+  id (Primary Key)
+  user_id (Foreign Key to User)
+  booking_id (Foreign Key to Booking, nullable)
+  trip_id (Foreign Key to Trip, nullable)
+  template_id (Foreign Key to NotificationTemplate)
+  title
+  message
+  notification_type (sms, email, push, in_app)
+  status (pending, sent, failed, delivered)
+  scheduled_for (DateTime for scheduled notifications)
+  sent_at (DateTime when actually sent)
+  read_at (DateTime when user read it - for in_app)
+  metadata (JSON for dynamic data)
+  created_at
+
+  // Associations
+  user → belongs to User
+  booking → belongs to Booking
+  trip → belongs to Trip
+  template → belongs to NotificationTemplate
+  logs → has many NotificationLog
+}
+```
+
+### 19. **NotificationLog**
+```javascript
+NotificationLog {
+  id (Primary Key)
+  notification_id (Foreign Key to Notification)
+  action (scheduled, attempted, delivered, failed)
+  provider_response (JSON response from SMS/email service)
+  attempted_at
+  created_at
+
+  // Associations
+  notification → belongs to Notification
+}
+
+RouteStop {
+  id (Primary Key)
+  route_id (Foreign Key to Route)
+  region_id (Foreign Key to Region)
+  stop_sequence (1, 2, 3...) // Order along the route
+  arrival_time_offset (hours from origin departure)
+  departure_time_offset (hours from origin departure)
+  fare_from_origin (cumulative fare from origin to this stop)
+  is_active (boolean)
+
+  // Associations
+  route → belongs to Route
+  region → belongs to Region
+  station → belongs to Station
+}
+
+## Key Relationship Summary
+
+### Operator-Centric Flow:
+```
+Operator → has many → Buses, Routes, Stations, CancellationPolicies
+```
+
+### Booking Flow:
+```
+User → creates → Booking → has many → Passengers, Payments, Tickets
+Booking → belongs to → Trip → belongs to → Bus, Route
+Trip → has many → Bookings, Notifications
+```
+
+### Location Hierarchy:
+```
+Region → has many → Stations
+Station → belongs to → Region, Operator
+Route → connects → Origin Region → Destination Region
+BoardingPoint → connects → Route → Station
+```
+
+### Notification System:
+```
+NotificationTemplate → used by → Notification → logged in → NotificationLog
+Notification → belongs to → User, Booking, Trip
+```
+
+### Change Management:
+```
+Trip → tracks changes → original_bus, original_departure_time
+Bus → can be original for → Trip (when changes occur)
+```
+
+Route stops was added for this help
+assume we have route  Dar es salaam -  Arusha 
+since it passes tnrough Pwani
+Routestop will Pwani and pwani region has stations 
+that  means for any one who request trip from kibaha , they will likely get the same bus if it is time frame , I also hear from you

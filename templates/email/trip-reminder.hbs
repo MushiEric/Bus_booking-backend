@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Reminder</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #f59e0b; color: white; padding: 20px; text-align: center; }
+        .content { background: #f8f9fa; padding: 20px; }
+        .reminder-box { background: #fef3c7; border: 2px solid #f59e0b; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .trip-details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #f59e0b; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .highlight { color: #f59e0b; font-weight: bold; }
+        .checklist { background: #e0f2fe; padding: 15px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏰ {{companyName}}</h1>
+            <h2>Trip Reminder</h2>
+        </div>
+        
+        <div class="content">
+            <div class="reminder-box">
+                <h3>🚨 Your Trip is Tomorrow!</h3>
+                <p>This is a friendly reminder that your bus journey is scheduled for <strong>{{trip.departureDate}}</strong> at <strong>{{trip.departureTime}}</strong>.</p>
+            </div>
+            
+            <h3>Hello {{customerName}},</h3>
+            <p>We hope you're ready for your upcoming journey! Here are your trip details:</p>
+            
+            <div class="trip-details">
+                <h4>🚌 Trip Information</h4>
+                <p><strong>Booking Reference:</strong> <span class="highlight">{{bookingReference}}</span></p>
+                <p><strong>Route:</strong> {{route.fromLocation}} → {{route.toLocation}}</p>
+                <p><strong>Departure Date:</strong> {{trip.departureDate}}</p>
+                <p><strong>Departure Time:</strong> <span class="highlight">{{trip.departureTime}}</span></p>
+                <p><strong>Estimated Arrival:</strong> {{trip.arrivalTime}}</p>
+                <p><strong>Bus:</strong> {{bus.name}} ({{bus.licensePlate}})</p>
+                <p><strong>Seat Numbers:</strong> {{seatNumbers}}</p>
+            </div>
+            
+            <div class="trip-details">
+                <h4>👥 Passenger Details</h4>
+                {{#each passengers}}
+                <p><strong>{{this.name}}</strong> - Seat {{this.seatNumber}}</p>
+                <p style="margin-left: 20px; font-size: 14px;">
+                    Boarding: {{this.onboardingStation}} | 
+                    Dropping: {{this.droppingStation}}
+                </p>
+                {{/each}}
+            </div>
+            
+            <div class="checklist">
+                <h4>✅ Pre-Travel Checklist</h4>
+                <ul>
+                    <li><strong>Arrive Early:</strong> Be at the departure point 30 minutes before {{trip.departureTime}}</li>
+                    <li><strong>Valid ID:</strong> Carry government-issued identification</li>
+                    <li><strong>Booking Confirmation:</strong> Have your booking reference ready: <strong>{{bookingReference}}</strong></li>
+                    <li><strong>Contact Info:</strong> Ensure your phone is charged and accessible</li>
+                    <li><strong>Luggage:</strong> Check our luggage policy for size and weight limits</li>
+                </ul>
+            </div>
+            
+            <div class="trip-details">
+                <h4>📍 Departure Point</h4>
+                <p><strong>Location:</strong> {{departureLocation}}</p>
+                {{#if departureAddress}}
+                <p><strong>Address:</strong> {{departureAddress}}</p>
+                {{/if}}
+                {{#if departureInstructions}}
+                <p><strong>Instructions:</strong> {{departureInstructions}}</p>
+                {{/if}}
+            </div>
+            
+            <div class="trip-details">
+                <h4>🌤️ Weather & Traffic Updates</h4>
+                <p>We recommend checking the weather forecast and traffic conditions before your journey.</p>
+                {{#if weatherInfo}}
+                <p><strong>Weather:</strong> {{weatherInfo}}</p>
+                {{/if}}
+                <p><strong>Tip:</strong> Allow extra time for potential delays during peak hours.</p>
+            </div>
+            
+            <div class="reminder-box">
+                <h4>📞 Need Help?</h4>
+                <p>If you need to make changes, have questions, or experience any issues:</p>
+                <p><strong>Customer Support:</strong> +255 123 456 789</p>
+                <p><strong>Email:</strong> support@smartbusbooking.com</p>
+                <p><strong>WhatsApp:</strong> +255 123 456 789</p>
+                <p><strong>Available:</strong> 24/7 for travel support</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; {{year}} {{companyName}}. All rights reserved.</p>
+            <p>Wishing you a safe and comfortable journey! 🌟🚌</p>
+        </div>
+    </div>
+</body>
+</html>

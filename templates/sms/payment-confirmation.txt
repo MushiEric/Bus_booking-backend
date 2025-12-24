@@ -1,0 +1,6 @@
+// Payment Confirmation SMS
+Payment SUCCESSFUL! {{currency}} {{amount}} received for booking {{bookingReference}}.
+Route: {{route.fromLocation}} to {{route.toLocation}}
+Departure: {{trip.departureDate}} {{trip.departureTime}}
+Transaction ID: {{transactionId}}
+Thank you! - {{companyName}}
